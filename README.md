@@ -14,22 +14,34 @@ Built for WeMakeDevs × AWS Winter Hacks, *Blanket Run* problem statement.
 
 ## Start it on your laptop (about 5 minutes)
 
-You need **Node.js 22 or newer**, from https://nodejs.org (the LTS version).
+You need **Node.js 18 or newer**. The 22 LTS from https://nodejs.org is recommended. Check with `node -v`.
 
-Open a terminal in this folder. On Windows, open the folder in File Explorer, type `cmd` in the address bar and press Enter. Then run:
+1. Extract `blanket-run-v2.zip`. Open folders until you see `package.json`, `README.md`, `frontend` and `backend` together. Windows' *Extract All* adds an extra folder level.
+2. Open a terminal **in that folder**. On Windows, click the File Explorer address bar, type `cmd` and press Enter.
+3. Run:
 
 ```bash
-npm run setup      # first time only: installs React and Vite
+npm run setup      # first time only: installs React and Vite (needs internet)
 npm run dev        # starts the API and the React app
 ```
 
-Open **http://localhost:5173**. The API runs on port 3000 with sample data in memory. Press `Ctrl + C` to stop.
+4. Open **http://localhost:5173**. The API runs on port 3000 with sample data in memory. Press `Ctrl + C` to stop.
 
 Run the tests:
 
 ```bash
 npm test           # 12 tests: race conditions, stock rules, Lambda handler
 ```
+
+### If something goes wrong
+
+| You see | Fix |
+|---|---|
+| `Missing script: "setup"` | The terminal is in the wrong folder, or in an older copy of the project. Run `npm run`: you should see `setup`, `dev`, `build`, `start` and `test`. If you don't, `cd` into the folder that has `README.md` and `frontend`. If you're inside `frontend`, run `cd ..`. |
+| `Could not read package.json` | Same cause: go one folder deeper or higher, to the one with `README.md`. |
+| `needs Node.js 18 or newer` | Install the LTS from nodejs.org, close the terminal, and open a new one. |
+| `Port 3000 is already in use` | Another copy is still running. Close that terminal, or press `Ctrl + C` in it. |
+| The page says it can't reach the API | Run `npm run dev` from the main folder (the one with `README.md`), not from inside `frontend`. Only the main folder's command starts the API too. |
 
 ### Try the three things that matter
 
@@ -45,11 +57,11 @@ npm test           # 12 tests: race conditions, stock rules, Lambda handler
 
 1. Sign in to the AWS console and switch the region to **Asia Pacific (Mumbai) ap-south-1**, top right.
 2. Open **CloudShell**: the `>_` icon in the top bar.
-3. Choose **Actions → Upload file** and upload `blanket-run.zip`.
+3. Choose **Actions → Upload file** and upload `blanket-run-v2.zip`.
 4. Run:
 
    ```bash
-   unzip -q blanket-run.zip && cd blanket-run
+   unzip -q blanket-run-v2.zip && cd blanket-run-v2
    sam deploy --guided
    ```
 

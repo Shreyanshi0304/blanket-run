@@ -1,5 +1,6 @@
 // npm run dev: starts the local API (port 3000) and the React app (Vite, port 5173) together.
 // Works the same on Windows, macOS and Linux.
+import './check-node.js';
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
