@@ -1,0 +1,10 @@
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - 'if [ -n "$BLANKET_API" ]; then echo "window.BLANKET_API = \"$BLANKET_API\";" > frontend/config.js; fi'
+  artifacts:
+    baseDirectory: frontend
+    files:
+      - '**/*'

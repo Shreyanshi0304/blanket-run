@@ -1,0 +1,95 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Blanket Run - volunteer winter-relief dispatch board (API Gateway + Lambda + DynamoDB)
+
+Parameters:
+  AllowReset:
+    Type: String
+    AllowedValues: ['true', 'false']
+    Default: 'true'
+    Description: Lets the UI reset the board to sample data. Set to false for real use.
+  HoldMinutes:
+    Type: Number
+    Default: 30
+    Description: Minutes a claimed run is held before it goes back in stock if not picked up.
+
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    Architectures: [arm64]
+    MemorySize: 256
+    Timeout: 10
+    CodeUri: backend/
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref Table
+        HOLD_MINUTES: !Ref HoldMinutes
+        ALLOW_RESET: !Ref AllowReset
+
+Resources:
+  Table:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: pk, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: pk, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: ['*']
+        AllowMethods: [GET, POST, PUT, OPTIONS]
+        AllowHeaders: [content-type]
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/handler.handler
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref Table }
+      Events:
+        Any:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: /{proxy+}
+            Method: ANY
+
+  SweeperFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/handler.sweeper
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref Table }
+      Events:
+        EveryTwoMinutes:
+          Type: ScheduleV2
+          Properties:
+            ScheduleExpression: rate(2 minutes)
+
+  SeedFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/handler.seeder
+      Timeout: 30
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref Table }
+
+Outputs:
+  ApiUrl:
+    Description: Paste into frontend/config.js
+    Value: !Sub https://${Api}.execute-api.${AWS::Region}.amazonaws.com
+  TableName:
+    Value: !Ref Table
+  SeedFunctionName:
+    Value: !Ref SeedFunction

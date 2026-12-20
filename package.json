@@ -1,0 +1,13 @@
+{
+  "name": "blanket-run",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dispatch board for volunteer winter-relief runs: donated blankets and jackets from collection points to night shelters.",
+  "scripts": {
+    "start": "node local/server.js",
+    "test": "node --test tests/*.test.js",
+    "deploy": "sam build && sam deploy --guided"
+  },
+  "engines": { "node": ">=20" }
+}

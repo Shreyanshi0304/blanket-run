@@ -1,0 +1,10 @@
+{
+  "name": "blanket-run-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lambda functions for Blanket Run. No runtime dependencies: the AWS SDK v3 is provided by the nodejs20.x Lambda runtime.",
+  "scripts": {
+    "test": "node --test ../tests/*.test.js"
+  }
+}
