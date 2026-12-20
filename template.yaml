@@ -15,7 +15,7 @@ Parameters:
 
 Globals:
   Function:
-    Runtime: nodejs20.x
+    Runtime: nodejs22.x
     Architectures: [arm64]
     MemorySize: 256
     Timeout: 10
@@ -87,7 +87,7 @@ Resources:
 
 Outputs:
   ApiUrl:
-    Description: Paste into frontend/config.js
+    Description: Put this in frontend/.env.production as VITE_API_URL
     Value: !Sub https://${Api}.execute-api.${AWS::Region}.amazonaws.com
   TableName:
     Value: !Ref Table

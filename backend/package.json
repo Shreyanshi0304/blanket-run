@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Lambda functions for Blanket Run. No runtime dependencies: the AWS SDK v3 is provided by the nodejs20.x Lambda runtime.",
+  "description": "Lambda functions for Blanket Run. No runtime dependencies: the AWS SDK v3 is provided by the nodejs22.x Lambda runtime.",
   "scripts": {
-    "test": "node --test ../tests/*.test.js"
+    "test": "node --test ../tests/stock.test.js ../tests/handler.test.js"
   }
 }

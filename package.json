@@ -3,11 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Dispatch board for volunteer winter-relief runs: donated blankets and jackets from collection points to night shelters.",
+  "description": "Dispatch board for volunteer winter-relief runs: donated blankets and jackets from collection points to night shelters. React + Node.js on AWS Lambda, DynamoDB and Amplify.",
   "scripts": {
+    "setup": "npm install --prefix frontend",
+    "dev": "node scripts/dev.js",
+    "build": "npm run build --prefix frontend",
     "start": "node local/server.js",
-    "test": "node --test tests/*.test.js",
-    "deploy": "sam build && sam deploy --guided"
+    "test": "node --test tests/stock.test.js tests/handler.test.js"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20.19"
+  }
 }

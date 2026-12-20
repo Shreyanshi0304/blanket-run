@@ -1,81 +1,17 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Blanket Run</title>
-  <meta name="description" content="Dispatch board for volunteer winter-relief runs: donated blankets and jackets from collection points to night shelters.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4h14l8 8v16H6z' fill='%23E8C37A' stroke='%231C2B45' stroke-width='2'/%3E%3Ccircle cx='19' cy='11' r='2.5' fill='%231C2B45'/%3E%3C/svg%3E">
-  <script src="config.js"></script>
-</head>
-<body>
-  <header class="bar">
-    <div class="brand">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M6 4h14l8 8v16H6z"/><circle cx="19" cy="11" r="2.5"/></svg>
-      <h1>Blanket Run</h1>
-    </div>
-    <label class="who">
-      <span>Dispatching as</span>
-      <input id="volunteer" autocomplete="name" placeholder="Your name" maxlength="40">
-    </label>
-    <div class="bar-tools">
-      <span id="sync" class="sync" role="status" aria-live="polite">Connecting</span>
-      <button id="race" class="ghost" type="button" title="Fire two claims for the same bundle at the same instant">Test a double claim</button>
-      <button id="reset" class="ghost" type="button">Reset sample data</button>
-    </div>
-  </header>
-
-  <div id="alerts" class="alerts" aria-live="polite"></div>
-
-  <nav class="tabs" aria-label="Sections">
-    <button type="button" data-tab="points" aria-pressed="true">Stock</button>
-    <button type="button" data-tab="shelters" aria-pressed="false">Shelters</button>
-    <button type="button" data-tab="runs" aria-pressed="false">Runs <span id="run-count"></span></button>
-  </nav>
-
-  <main class="board">
-    <section id="points" class="col" data-col="points" aria-labelledby="h-points">
-      <h2 id="h-points">Collection points</h2>
-      <p class="hint">Tap bundles to load a run, then pick where it goes.</p>
-      <div id="points-list"></div>
-    </section>
-    <section id="shelters" class="col" data-col="shelters" aria-labelledby="h-shelters">
-      <h2 id="h-shelters">Shelter requests</h2>
-      <div class="legend" aria-hidden="true">
-        <span><i class="sw received"></i>Received</span>
-        <span><i class="sw pledged"></i>On the way</span>
-        <span><i class="sw open"></i>Still needed</span>
-      </div>
-      <div id="shelters-list"></div>
-    </section>
-    <section id="runs" class="col" data-col="runs" aria-labelledby="h-runs">
-      <h2 id="h-runs">Runs</h2>
-      <div id="runs-list"></div>
-      <h2 class="log-h">Activity</h2>
-      <ol id="log" class="log"></ol>
-    </section>
-  </main>
-
-  <form id="tray" class="tray" hidden>
-    <div class="tray-load">
-      <strong id="tray-count"></strong>
-      <span id="tray-items"></span>
-    </div>
-    <label class="tray-dest">
-      <span>Deliver to</span>
-      <select id="tray-shelter" required></select>
-    </label>
-    <div class="tray-actions">
-      <button type="button" id="tray-clear" class="ghost">Clear</button>
-      <button type="submit" class="primary">Claim run</button>
-    </div>
-  </form>
-
-  <div id="toasts" class="toasts" aria-live="assertive"></div>
-  <script src="app.js" type="module"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blanket Run</title>
+    <meta name="description" content="Dispatch board for volunteer winter-relief runs: donated blankets and jackets from collection points to night shelters." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 4h14l8 8v16H6z' fill='%23E8C37A' stroke='%231C2B45' stroke-width='2'/%3E%3Ccircle cx='19' cy='11' r='2.5' fill='%231C2B45'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

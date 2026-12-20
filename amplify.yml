@@ -1,10 +1,20 @@
+# Used only if you connect this repo to Amplify Hosting through GitHub.
+# Set the environment variable VITE_API_URL in the Amplify console to the ApiUrl from `sam deploy`.
 version: 1
 frontend:
   phases:
+    preBuild:
+      commands:
+        - nvm install 22
+        - nvm use 22
+        - npm install --prefix frontend
     build:
       commands:
-        - 'if [ -n "$BLANKET_API" ]; then echo "window.BLANKET_API = \"$BLANKET_API\";" > frontend/config.js; fi'
+        - npm run build --prefix frontend
   artifacts:
-    baseDirectory: frontend
+    baseDirectory: frontend/dist
     files:
       - '**/*'
+  cache:
+    paths:
+      - frontend/node_modules/**/*

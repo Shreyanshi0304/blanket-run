@@ -1,4 +1,7 @@
 node_modules/
+frontend/dist/
+frontend/.env.production
+frontend/.env.local
 .aws-sam/
 samconfig.toml
 .DS_Store

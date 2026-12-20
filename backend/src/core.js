@@ -180,6 +180,7 @@ export function createService(store, { clock = () => Date.now() } = {}) {
     const strip = ({ pk, sk, ...rest }) => rest;
     return {
       serverTime: now(),
+      backend: { store: store.kind, region: process.env.AWS_REGION ?? null },
       holdMinutes: HOLD_MINUTES,
       itemTypes: ITEM_TYPES,
       points: points.map(strip).sort((a, b) => a.name.localeCompare(b.name)),
